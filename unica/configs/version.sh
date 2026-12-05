@@ -2,14 +2,14 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 # Only the below variable(s) need to be changed!
-VERSION_MAJOR=3
-VERSION_MINOR=2
-VERSION_PATCH=1
+VERSION_MAJOR=1
+VERSION_MINOR=0
+VERSION_PATCH=0
 
 # The below variables will be generated automatically
 #
 # Version name
-ROM_VERSION="${VERSION_MAJOR}.${VERSION_MINOR}.${VERSION_PATCH}"
+ROM_VERSION="EdjOS ${VERSION_MAJOR}.${VERSION_MINOR}.${VERSION_PATCH}"
 # Append "+" to version name if commits have been added since the last tag
 LATEST_TAG="$(git describe --tags --abbrev=0 2> /dev/null)"
 if [ "$LATEST_TAG" ]; then
@@ -22,4 +22,5 @@ ROM_VERSION+="-$(git rev-parse --short HEAD 2> /dev/null || echo "null")"
 # Append "-dirty" to version name if uncommitted changes are detected
 if [ "$(git --no-optional-locks status -uno --porcelain 2> /dev/null)" ]; then
     ROM_VERSION+="-dirty"
+fi
 fi
